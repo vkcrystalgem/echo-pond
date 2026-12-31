@@ -1,0 +1,14 @@
+{
+  "name": "Echo Pond – Dual N-Back",
+  "short_name": "Echo Pond",
+  "description": "Practice spatial and verbal working memory with a lotus and spoken letters.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#0a1d3d",
+  "background_color": "#0a1d3d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

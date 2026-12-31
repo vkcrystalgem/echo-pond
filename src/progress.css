@@ -1,0 +1,235 @@
+.progress-content,
+.progress-empty {
+  color: var(--text);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+}
+
+.progress-content :is(h3, p),
+.progress-empty :is(h3, p) {
+  margin: 0;
+}
+
+.progress-bar,
+.progress-change,
+.progress-content button,
+.progress-storage {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.progress-bar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-weight: 600;
+  min-height: 44px;
+}
+
+.progress-bar h3 {
+  font-size: 17px;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.progress-filter {
+  position: relative;
+  max-width: 100%;
+}
+
+.progress-filter select {
+  appearance: none;
+  background: #193451;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  padding: 0 34px 0 12px;
+  cursor: pointer;
+  max-width: 100%;
+  height: 44px;
+}
+
+.progress-filter svg {
+  position: absolute;
+  right: 10px;
+  top: 14px;
+  pointer-events: none;
+}
+
+.progress-chart {
+  padding: 12px clamp(12px, 3vw, 20px) 14px;
+  margin: 10px 0 14px;
+  color: var(--muted);
+  background: rgb(0 14 36 / 25%);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+
+.progress-chart .progress-bar {
+  min-height: 26px;
+}
+
+.progress-chart p {
+  text-wrap: pretty;
+}
+
+.progress-chart strong,
+.progress-entry strong {
+  color: var(--pink);
+}
+
+.progress-chart b {
+  color: var(--text);
+}
+
+.progress-chart .progress-bar b {
+  color: var(--gold);
+}
+
+.progress-graph {
+  position: relative;
+  margin: 20px 5px 19px 42px;
+  height: 86px;
+}
+
+.progress-axis {
+  position: absolute;
+  inset: -9px calc(100% + 10px) -9px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-size: 12px;
+}
+
+.progress-graph > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.progress-entry {
+  border-top: 1px solid var(--line);
+}
+
+.progress-entry:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
+
+.progress-entry summary {
+  display: grid;
+  grid-template-columns: 1fr max-content 3.2em 16px;
+  gap: clamp(8px, 2.5vw, 18px);
+  align-items: center;
+  padding: 11px 0;
+  list-style: none;
+  cursor: pointer;
+  min-height: 48px;
+  font-weight: 650;
+}
+
+.progress-entry summary::-webkit-details-marker { display: none; }
+.progress-entry[open] summary svg { transform: rotate(180deg); }
+.progress-entry summary strong { text-align: right; font-size: 16px; }
+
+.progress-entry time span,
+.progress-entry summary > span,
+.progress-entry svg,
+.progress-entry div,
+.progress-entry thead {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.progress-entry time span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.progress-entry table {
+  width: 100%;
+  color: inherit;
+  font: inherit;
+  border-spacing: 0;
+  text-align: right;
+  margin: 8px 0 12px;
+}
+
+.progress-entry :is(th, td) { padding: 3px 0; }
+.progress-entry th:first-child { text-align: left; }
+.progress-entry thead th { font-size: 12px; }
+
+.progress-content button {
+  min-height: 44px;
+  color: var(--pink);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.progress-content button:hover,
+.progress-entry summary:hover time {
+  color: var(--gold);
+}
+
+.progress-more { margin: 10px auto 0; }
+
+.progress-empty {
+  padding: 16px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.progress-empty > div {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto 28px;
+}
+
+.progress-empty > div::before,
+.progress-empty > div::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgb(255 180 200 / 40%);
+  border-radius: 50%;
+  inset: auto -10px -4px;
+  height: 14px;
+}
+
+.progress-empty > div::after {
+  inset: auto -42px -10px;
+  height: 26px;
+  opacity: .5;
+}
+
+.progress-empty img {
+  display: block;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 0 18px rgb(255 179 174 / 35%));
+}
+
+.progress-empty h3 {
+  color: var(--text);
+  font: 500 24px/1.3 var(--serif);
+  margin-bottom: 8px;
+}
+
+.progress-empty p { max-width: 340px; margin-inline: auto; text-wrap: balance; }
+
+p.progress-storage {
+  justify-content: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 18px auto 0;
+  text-align: left;
+  width: fit-content;
+}
+
+.progress-storage svg { flex: none; }
