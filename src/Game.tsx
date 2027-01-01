@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 import { AudioLines, Captions, Check, Focus, Pause, Play, VolumeOff } from 'lucide-react'
 import { generateSequence, matches, scoreSession, type Answer, type Score, type Settings } from './engine'
 import { prepareVoice, say, stopVoice } from './audio'
@@ -99,7 +99,8 @@ export default function Game({ prefs, ready, onFinish, onExit }: Props) {
     setAnswers(next)
   }
 
-  useEffect(() => {
+  // Bind the current round before the enabled response buttons appear.
+  useLayoutEffect(() => {
     function keyDown(e: KeyboardEvent) {
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       if (e.key.toLowerCase() === 'a') respond('position')
