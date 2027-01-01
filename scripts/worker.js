@@ -1,12 +1,13 @@
-// The browser activates a new worker after all open sessions have closed.
+// Activate fresh assets without reloading a timed game. Its cues are already decoded.
 const scope = self.registration.scope
 const prefix = 'echo-pond:' + scope + ':'
 const cacheName = prefix + version
 const assets = new Set(files.map(file => new URL(file, scope).href))
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' })))))
+  event.waitUntil(caches.open(cacheName)
+    .then(cache => cache.addAll([...assets].map(url => new Request(url, { cache: 'reload' }))))
+    .then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', event => {

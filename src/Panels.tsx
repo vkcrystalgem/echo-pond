@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { AudioLines, ChartNoAxesCombined, Check, Focus, Play, Volume2 } from 'lucide-react'
 import { prepareVoice, say } from './audio'
+import { LETTERS } from './engine'
 import type { Preferences } from './preferences'
 import type { Session } from './history'
 
@@ -58,8 +59,12 @@ export function SettingsPanel({ prefs, update, close }: {
   prefs: Preferences; update: (patch: Partial<Preferences>) => void; close: () => void
 }) {
   const [failed, setFailed] = useState(false)
+  const [previewIndex, setPreviewIndex] = useState(-1)
   async function testVoice() {
-    setFailed(!await prepareVoice() || !say('B'))
+    const next = (previewIndex + 1) % LETTERS.length
+    const played = await prepareVoice() && say(LETTERS[next]!)
+    setFailed(!played)
+    if (played) setPreviewIndex(next)
   }
   return (
     <div className="prefs">
@@ -78,7 +83,10 @@ export function SettingsPanel({ prefs, update, close }: {
       <Option label="Spoken letters" enabled={!prefs.muted} change={enabled => update({ muted: !enabled })}
         info={prefs.muted ? 'Silent mode shows each letter on screen.' : 'Listen for a new letter each round.'} />
       {!prefs.muted && <>
-        <button className="test-sound text-btn" onClick={testVoice}><Volume2 size={17} /> Test sound</button>
+        <button className="test-sound text-btn" aria-label="Test sound" onClick={testVoice}>
+          <Volume2 size={17} /> Test sound
+          <span aria-live="polite">{!failed && previewIndex >= 0 && '· ' + LETTERS[previewIndex]}</span>
+        </button>
         {failed && <p role="alert">Audio unavailable. Letters will appear on screen.</p>}
         <Option label="Show letters" enabled={prefs.captions} change={captions => update({ captions })}
           info="Display the letter as you hear it." />

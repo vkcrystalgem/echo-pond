@@ -44,7 +44,7 @@ npm run build
 npm run preview
 ```
 
-Serve the contents of `dist/` on an HTTPS static host. The production build includes an installable web manifest and a service worker. After the initial online load finishes caching, reopen the game offline on the same device. Use **Add to Home Screen** in iOS Safari or **Install app** in a compatible Android browser. Updates activate after closing old tabs.
+Serve the contents of `dist/` on an HTTPS static host. The production build includes an installable web manifest and a service worker. After the initial online load finishes caching, reopen the game offline on the same device. Use **Add to Home Screen** in iOS Safari or **Install app** in a compatible Android browser. Updates install in the background. Refresh after a session to pick up new recordings. Each tap of **Test sound** in Settings plays the next letter.
 
 For a single HTML file with the artwork, fonts and recordings embedded, run `npm run portable`. Open `echo-pond.html` directly in a browser that supports local scripts. Browser policies vary for local files, especially for persistence. For reliable long-term history on mobile, keep using the same HTTPS address.
 

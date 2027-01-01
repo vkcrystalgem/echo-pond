@@ -95,6 +95,16 @@ test('help shows all four examples and manual level selection stops at 1 and 6',
   await expect(rules).toBeHidden()
 })
 
+test('sound preview cycles through all eight recordings', async ({ page }) => {
+  await page.goto('/')
+  await button(page, 'Settings').click()
+  const preview = button(page, 'Test sound')
+  for (const letter of 'BFKMQRSTB') {
+    await preview.click()
+    await expect(preview).toContainText('· ' + letter)
+  }
+})
+
 test('offline reload preserves spoken cues with hidden letters and keyboard responses', async ({ page, context }) => {
   await openGame(page)
   await page.evaluate(async () => { await navigator.serviceWorker.ready })
