@@ -22,7 +22,7 @@ Use **Settings** to test the spoken letters, add captions, or turn sound off for
 Each channel has matches in 30% of scored rounds. Both match in 10% of rounds. The generator shuffles these opportunities before choosing squares and letters.
 
 - The score is **100 × hits ÷ (hits + misses + wrong taps)**, rounded to a whole percent. The overall score pools the two channels. Skipping everything earns zero.
-- Adaptive difficulty increases the next level at 80% or higher and decreases it below 50%, within 1-Back to 12-Back. Disable it to stay at the chosen level.
+- Adaptive difficulty moves you up at 80% or higher and down below 50%, within 1-Back to 12-Back. When you qualify to move up, choose **Level up** or **Replay** on the results screen. Replay starts a fresh session at the same level and keeps adaptive difficulty on. To stay at a fixed level, turn off adaptive difficulty in **Settings**.
 - **Progress** shows completion time, settings, score and a breakdown for every session. Tap a row to see the details.
 - The chart shows up to 10 recent sessions with the same level, pace and letter display. After four comparable sessions, it compares the last two to five with the preceding group of equal size. A change of at least five percentage points marks improvement or decline. Smaller changes are labeled steady. Scores are independent of the number of rounds selected, although shorter sessions have fewer attempts.
 

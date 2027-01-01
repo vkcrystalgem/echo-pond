@@ -29,7 +29,8 @@ export default function App() {
     savePreferences(updated)
   }
 
-  function play() {
+  function play(selectedLevel: number) {
+    if (selectedLevel !== level) update({ level: selectedLevel })
     setPanel(null)
     setGame(muted ? Promise.resolve(false) : prepareVoice())
   }
@@ -93,7 +94,7 @@ export default function App() {
             <button className="round" aria-label="Increase level" disabled={level >= MAX_LEVEL}
               onClick={() => update({ level: level + 1 })}><Plus /></button>
           </div>
-          <button className="primary start" onClick={play}><Play fill="currentColor" />Start session</button>
+          <button className="primary start" onClick={() => play(level)}><Play fill="currentColor" />Start session</button>
           <button className="summary" onClick={() => setPanel('Settings')} aria-label={`Session settings, ${rounds} rounds, ${pace} seconds per round`}>
             <Layers />{rounds} rounds<i /><Timer />{pace}s per round
           </button>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AudioLines, ChartNoAxesCombined, Check, Focus, Play, Volume2 } from 'lucide-react'
+import { ArrowUp, AudioLines, ChartNoAxesCombined, Check, Focus, Play, RotateCcw, Volume2 } from 'lucide-react'
 import { prepareVoice, say } from './audio'
 import { LETTERS, MAX_LEVEL, MIN_LEVEL } from './engine'
 import type { Preferences } from './preferences'
@@ -97,7 +97,7 @@ export function SettingsPanel({ prefs, update, close }: {
 }
 
 export function Results({ session, newLevel, saved, play, progress }: {
-  session: Session; newLevel: number; saved: boolean; play: () => void; progress: () => void
+  session: Session; newLevel: number; saved: boolean; play: (level: number) => void; progress: () => void
 }) {
   const { score, settings: { level } } = session
   return (
@@ -113,12 +113,15 @@ export function Results({ session, newLevel, saved, play, progress }: {
           </div>
         ))}
       </div>
-      <p className="hint">Your score is hits divided by all matches plus wrong taps. Warm-up rounds don’t count.</p>
+      <p className="hint">Score = hits ÷ (matches + wrong taps).<br />Warm-ups don’t count.</p>
       {!saved && <p className="warning" role="alert">Storage unavailable. This score will be lost when you close or refresh the page. You can export it in Progress.</p>}
-      {level !== newLevel && <p className="feedback">
-        {newLevel > level ? 'Level up!' : 'Let’s practice a shorter sequence.'} Next up is {newLevel}-Back.
-      </p>}
-      <button className="primary" onClick={play}><Play size={19} fill="currentColor" />Play again · {newLevel}-Back</button>
+      {newLevel > level ? <>
+        <button className="primary" onClick={() => play(newLevel)}><ArrowUp size={21} />Level up to {newLevel}-Back</button>
+        <button className="secondary replay" onClick={() => play(level)}><RotateCcw size={19} />Replay {level}-Back</button>
+      </> : <>
+        {newLevel < level && <p className="feedback">Let’s practice a shorter sequence. Next up is {newLevel}-Back.</p>}
+        <button className="primary" onClick={() => play(newLevel)}><Play size={19} fill="currentColor" />Play again · {newLevel}-Back</button>
+      </>}
       <button className="secondary" onClick={progress}><ChartNoAxesCombined size={20} />View progress</button>
     </div>
   )

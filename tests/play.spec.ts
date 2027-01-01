@@ -30,8 +30,13 @@ async function readCue(page: Page) {
 test.describe('Mobile play', () => {
   test.use({ viewport: { width: 375, height: 667 }, isMobile: true, hasTouch: true })
 
-  for (const { level, next } of [{ level: 1, next: 2 }, { level: 12, next: 12 }]) {
-    test(`perfect ${level}-Back touch play saves the result and sets ${next}-Back`, async ({ page }) => {
+  for (const { level, next, action } of [
+    { level: 1, next: 2 },
+    { level: 1, next: 1, action: 'Replay 1-Back' },
+    { level: 1, next: 2, action: 'Level up to 2-Back' },
+    { level: 12, next: 12 },
+  ]) {
+    test(`perfect ${level}-Back saves the result and supports ${action ?? `reloading at ${next}-Back`}`, async ({ page }) => {
       await openGame(page)
       const up = button(page, 'Increase level')
       for (let i = 1; i < level; i++) await up.tap()
@@ -71,14 +76,28 @@ test.describe('Mobile play', () => {
       const results = page.getByRole('dialog', { name: 'Session complete' })
       await expect(results).toContainText('100%')
       await expect(results).toContainText(`${level}-Back · 10 rounds`)
-      await expect(button(page, `Play again · ${next}-Back`)).toBeVisible()
-      if (level === 1) await expect(results).toContainText('Next up is 2-Back')
       const timestamp = await page.evaluate(() => new Date().toISOString())
+      if (level === 1) {
+        await expect(button(page, 'Level up to 2-Back')).toBeVisible()
+        await expect(button(page, 'Replay 1-Back')).toBeVisible()
+      } else {
+        await expect(button(page, 'Play again · 12-Back')).toBeVisible()
+        await expect(results.getByRole('button', { name: /Replay|Level up/ })).toHaveCount(0)
+      }
+      if (action) {
+        await button(page, action).tap()
+        await countdown(page)
+        await expect(page.getByText(`Warm-up 1 / ${next}`, { exact: true })).toBeVisible()
+      }
       await page.reload()
       await expect(page.getByText(`${next}-Back`, { exact: true })).toBeVisible()
       if (level === 12) await expect(up).toBeDisabled()
       await expect(button(page, 'Enable sound')).toBeVisible()
+      await button(page, 'Settings').tap()
+      await expect(page.getByRole('switch', { name: 'Adaptive difficulty' })).toBeChecked()
+      await button(page, 'Done').tap()
       await button(page, 'Progress').tap()
+      await expect(page.locator('summary')).toHaveCount(1)
       await expect(page.locator('summary time')).toHaveAttribute('datetime', timestamp)
       await expect(page.locator('summary').getByText(`${level}-Back`, { exact: true })).toBeVisible()
       await expect(page.locator('summary')).toContainText('100%')
