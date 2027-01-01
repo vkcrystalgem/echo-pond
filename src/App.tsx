@@ -9,7 +9,7 @@ import { Results, Rules, SettingsPanel } from './Panels'
 import Game from './Game'
 import Progress from './Progress'
 import { prepareVoice, say } from './audio'
-import { nextLevel, type Score, type Settings } from './engine'
+import { MAX_LEVEL, MIN_LEVEL, nextLevel, type Score, type Settings } from './engine'
 import { loadHistory, saveSession } from './history'
 import { readPreferences, savePreferences, type Preferences } from './preferences'
 
@@ -87,10 +87,10 @@ export default function App() {
           <p className="intro">Match the position or {muted ? 'letter' : 'sound'} from <b>{level} {level === 1 ? 'round' : 'rounds'} ago.</b></p>
           <Board position={4} />
           <div className="level-control">
-            <button className="round" aria-label="Decrease level" disabled={level <= 1}
+            <button className="round" aria-label="Decrease level" disabled={level <= MIN_LEVEL}
               onClick={() => update({ level: level - 1 })}><Minus /></button>
             <strong aria-live="polite">{level}-Back</strong>
-            <button className="round" aria-label="Increase level" disabled={level >= 6}
+            <button className="round" aria-label="Increase level" disabled={level >= MAX_LEVEL}
               onClick={() => update({ level: level + 1 })}><Plus /></button>
           </div>
           <button className="primary start" onClick={play}><Play fill="currentColor" />Start session</button>

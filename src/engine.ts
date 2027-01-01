@@ -7,7 +7,13 @@ export type Settings = {
 }
 
 export const LETTERS = ['B', 'F', 'K', 'M', 'Q', 'R', 'S', 'T'] as const
+export const MIN_LEVEL = 1
+export const MAX_LEVEL = 12
 const POSITIONS = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+export function isValidLevel(level: unknown): level is number {
+  return typeof level === 'number' && Number.isInteger(level) && level >= MIN_LEVEL && level <= MAX_LEVEL
+}
 
 export type Cue = { position: number; letter: string }
 export type Answer = { position: boolean; sound: boolean }
@@ -40,8 +46,8 @@ export function generateSequence(
   { level, rounds }: Settings,
   random: () => number = Math.random,
 ): Cue[] {
-  if (!Number.isInteger(level) || level < 1 || level > 6 || ![10, 20, 30].includes(rounds)) {
-    throw new RangeError('Choose a level from 1 to 6 and 10, 20 or 30 rounds.')
+  if (!isValidLevel(level) || ![10, 20, 30].includes(rounds)) {
+    throw new RangeError(`Choose a level from ${MIN_LEVEL} to ${MAX_LEVEL} and 10, 20 or 30 rounds.`)
   }
 
   const plan = matchPlan(rounds, random)
@@ -110,7 +116,7 @@ export function scoreSession(cues: Cue[], answers: Answer[], level: number): Sco
 
 export function nextLevel({ level, adaptive }: Settings, score: Score): number {
   if (!adaptive) return level
-  if (score.accuracy >= 80) return Math.min(level + 1, 6)
-  if (score.accuracy < 50) return Math.max(level - 1, 1)
+  if (score.accuracy >= 80) return Math.min(level + 1, MAX_LEVEL)
+  if (score.accuracy < 50) return Math.max(level - 1, MIN_LEVEL)
   return level
 }

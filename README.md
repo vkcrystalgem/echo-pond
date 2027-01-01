@@ -8,7 +8,7 @@ A short dual N-back game for mobile and desktop browsers. Follow a lotus around 
 
 1. Start at **1-Back**. During the warm-up, remember where the lotus appears and which letter you hear.
 2. On the next round, tap **Position** if the square repeats. Tap **Sound** if the letter repeats. Tap both for a double match, or wait if neither matches.
-3. At **2-Back**, compare with the round two steps earlier. At **3-Back**, look back three steps, and so on. The first N pairs are unscored warm-ups.
+3. Use **+** or **−** below the board to choose any level from **1-Back** to **12-Back**. At 12-Back, memorize the first 12 pairs during warm-up. Compare pair 13 with pair 1, pair 14 with pair 2, and so on. Warm-up pairs are separate from the scored rounds.
 4. Respond before the timer bar runs out. A check marks a correct response. A red button marks a wrong tap. Each button accepts one response per round.
 
 On a keyboard, press **A** for position, **L** for the letter and **Esc** to pause. Leaving the tab pauses the session. Resuming repeats the current cue and preserves any answers already given. Ending early discards the session.
@@ -20,7 +20,7 @@ Use **Settings** to test the spoken letters, add captions, or turn sound off for
 Each channel has matches in 30% of scored rounds. Both match in 10% of rounds. The generator shuffles these opportunities before choosing squares and letters.
 
 - The score is **100 × hits ÷ (hits + misses + wrong taps)**, rounded to a whole percent. The overall score pools the two channels. Skipping everything earns zero.
-- Adaptive difficulty increases the next level at 80% or higher and decreases it below 50%, within 1-Back to 6-Back. Disable it to stay at the chosen level.
+- Adaptive difficulty increases the next level at 80% or higher and decreases it below 50%, within 1-Back to 12-Back. Disable it to stay at the chosen level.
 - **Progress** shows completion time, settings, score and a breakdown for every session. Tap a row to see the details.
 - The chart shows up to 10 recent sessions with the same level, pace and letter display. After four comparable sessions, it compares the last two to five with the preceding group of equal size. A change of at least five percentage points marks improvement or decline. Smaller changes are labeled steady. Scores are independent of the number of rounds selected, although shorter sessions have fewer attempts.
 

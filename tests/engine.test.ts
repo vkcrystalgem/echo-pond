@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  LETTERS, generateSequence, matches, nextLevel, scoreSession,
+  LETTERS, MAX_LEVEL, generateSequence, matches, nextLevel, scoreSession,
   type Answer, type Cue, type Settings,
 } from '../src/engine.ts'
 
@@ -34,7 +34,7 @@ test('all lengths and levels have balanced cues even with repeated random values
   }
   for (const random of [() => 0, () => 1 - Number.EPSILON, seeded]) {
     for (const rounds of [10, 20, 30]) {
-      for (let level = 1; level <= 6; level++) {
+      for (let level = 1; level <= MAX_LEVEL; level++) {
         const cues = generateSequence({ ...settings, rounds, level }, random)
         assert.equal(cues.length, level + rounds)
         const counts = [0, 0, 0, 0]
@@ -49,6 +49,13 @@ test('all lengths and levels have balanced cues even with repeated random values
         assert.deepEqual(counts, [rounds / 2, rounds / 5, rounds / 5, rounds / 10])
       }
     }
+  }
+})
+
+test('only whole levels from 1 through 12 are supported', () => {
+  assert.equal(MAX_LEVEL, 12)
+  for (const level of [0, 6.5, 13, NaN, Infinity]) {
+    assert.throws(() => generateSequence({ ...settings, level }), RangeError)
   }
 })
 
@@ -86,7 +93,10 @@ test('adaptive progression respects thresholds, manual mode and level bounds', (
   assert.equal(next(79), 2)
   assert.equal(next(80), 3)
   assert.equal(next(0, { level: 1 }), 1)
-  assert.equal(next(100, { level: 6 }), 6)
+  assert.equal(next(80, { level: 6 }), 7)
+  assert.equal(next(80, { level: 11 }), 12)
+  assert.equal(next(100, { level: 12 }), 12)
+  assert.equal(next(49, { level: 12 }), 11)
   assert.equal(next(100, { adaptive: false }), 2)
   assert.equal(next(0, { adaptive: false }), 2)
 })

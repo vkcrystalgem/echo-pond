@@ -1,14 +1,14 @@
-import type { Settings } from './engine'
+import { isValidLevel, MIN_LEVEL, type Settings } from './engine'
 
 export type Preferences = Settings & { muted: boolean }
 
 const key = 'echo-pond:preferences:v1'
-const defaults = { level: 1, rounds: 20, pace: 3, adaptive: true, captions: false, muted: false }
+const defaults = { level: MIN_LEVEL, rounds: 20, pace: 3, adaptive: true, captions: false, muted: false }
 
 export function readPreferences(): Preferences {
   try {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (data && [1, 2, 3, 4, 5, 6].includes(data.level)
+    if (data && isValidLevel(data.level)
         && [10, 20, 30].includes(data.rounds) && [2, 3, 4].includes(data.pace)
         && ['adaptive', 'captions', 'muted'].every(name => typeof data[name] === 'boolean')) {
       return data

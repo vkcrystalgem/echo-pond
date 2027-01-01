@@ -1,4 +1,4 @@
-import type { Score, Settings } from './engine.ts'
+import { isValidLevel, type Score, type Settings } from './engine.ts'
 
 export type Session = {
   id: string
@@ -29,7 +29,7 @@ function validSession(value: unknown): value is Session {
 
   const { level, pace, rounds, captions, adaptive } = settings
   if (
-    !Number.isInteger(level) || level < 1 || level > 6 ||
+    !isValidLevel(level) ||
     ![2, 3, 4].includes(pace) || ![10, 20, 30].includes(rounds) ||
     typeof captions !== 'boolean' || typeof adaptive !== 'boolean'
   ) return false

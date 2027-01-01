@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AudioLines, ChartNoAxesCombined, Check, Focus, Play, Volume2 } from 'lucide-react'
 import { prepareVoice, say } from './audio'
-import { LETTERS } from './engine'
+import { LETTERS, MAX_LEVEL, MIN_LEVEL } from './engine'
 import type { Preferences } from './preferences'
 import type { Session } from './history'
 
@@ -79,7 +79,7 @@ export function SettingsPanel({ prefs, update, close }: {
         </fieldset>
       ))}
       <Option label="Adaptive difficulty" enabled={prefs.adaptive} change={adaptive => update({ adaptive })}
-        info="Move up at 80% or higher and down below 50%. Choose any level manually, from 1 to 6." />
+        info={`Move up at 80% or higher and down below 50%. Choose any level manually, from ${MIN_LEVEL} to ${MAX_LEVEL}.`} />
       <Option label="Spoken letters" enabled={!prefs.muted} change={enabled => update({ muted: !enabled })}
         info={prefs.muted ? 'Silent mode shows each letter on screen.' : 'Listen for a new letter each round.'} />
       {!prefs.muted && <>
