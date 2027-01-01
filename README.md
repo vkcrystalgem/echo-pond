@@ -1,5 +1,7 @@
 # Echo Pond
 
+[Play Echo Pond online](https://vkcrystalgem.github.io/echo-pond/)
+
 A short dual N-back game for mobile and desktop browsers. Follow a lotus around the pond and remember the letters you hear. The game combines spatial and verbal working-memory practice. Scores measure performance in the game.
 
 ![The illustrated pond at twilight, with a lotus at the center of a nine-square board](docs/game.webp)
@@ -47,6 +49,13 @@ npm run preview
 Serve the contents of `dist/` on an HTTPS static host. The production build includes an installable web manifest and a service worker. After the initial online load finishes caching, reopen the game offline on the same device. Use **Add to Home Screen** in iOS Safari or **Install app** in a compatible Android browser. Updates install in the background. Refresh after a session to pick up new recordings. Each tap of **Test sound** in Settings plays the next letter.
 
 For a single HTML file with the artwork, fonts and recordings embedded, run `npm run portable`. Open `echo-pond.html` directly in a browser that supports local scripts. Browser policies vary for local files, especially for persistence. For reliable long-term history on mobile, keep using the same HTTPS address.
+
+## Publish to GitHub Pages
+
+1. Publish a GitHub release or run [Queue Echo Pond for GitHub Pages](https://github.com/vkcrystalgem/echo-pond/actions/workflows/publish-pages.yml) on a branch or tag. Wait for the tests, build and asset checks to pass.
+2. Run [Publish Echo Pond to GitHub Pages](https://github.com/vkcrystalgem/vkcrystalgem.github.io/actions/workflows/publish-echo-pond.yml) on `master` in the personal site repository. It builds the latest successful request and publishes only the `echo-pond/` directory. Normal pushes to `main` leave the site unchanged.
+
+The publisher verifies the [live version](https://vkcrystalgem.github.io/echo-pond/version.json) against the source commit. Both workflows use their own built-in GitHub tokens.
 
 ## Test
 
