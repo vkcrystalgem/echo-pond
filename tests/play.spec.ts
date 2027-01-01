@@ -78,8 +78,8 @@ test.describe('Mobile play', () => {
       await expect(results).toContainText(`${level}-Back · 10 rounds`)
       const timestamp = await page.evaluate(() => new Date().toISOString())
       if (level === 1) {
-        await expect(button(page, 'Level up to 2-Back')).toBeVisible()
-        await expect(button(page, 'Replay 1-Back')).toBeVisible()
+        await expect(button(page, 'Level up to 2-Back')).toBeInViewport({ ratio: 1 })
+        await expect(button(page, 'Replay 1-Back')).toBeInViewport({ ratio: 1 })
       } else {
         await expect(button(page, 'Play again · 12-Back')).toBeVisible()
         await expect(results.getByRole('button', { name: /Replay|Level up/ })).toHaveCount(0)
